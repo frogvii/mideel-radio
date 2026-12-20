@@ -1,0 +1,35 @@
+// Cloudflare deploy settings for radio.mideel.io.
+// public/ is the radio page; src/worker.js answers /api/* and talks to Spotify as
+// the station's host account. One Durable Object (Station) keeps the host's
+// Spotify sign-in, the request log and a short cache of what's playing.
+{
+  "name": "mideel-radio",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "STATION", "class_name": "Station" }]
+  },
+  // SQLite-backed Durable Objects are the kind available on the free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Station"] }],
+  "vars": {
+    // From developer.spotify.com > Dashboard > your app. Public, not a secret.
+    "SPOTIFY_CLIENT_ID": "",
+    // The Jam invite link from the host account (Spotify > Start a Jam > Share > Copy link).
+    "JAM_URL": "",
+    // How many songs one listener can request per hour, and how long before a song can be requested again.
+    "REQUESTS_PER_HOUR": "3",
+    "REPEAT_HOURS": "2"
+  },
+  // Secrets (Workers & Pages > mideel-radio > Settings > Variables and Secrets):
+  //   SPOTIFY_CLIENT_SECRET  from the Spotify app
+  //   ADMIN_KEY              any long random string; needed to connect the host account
+  "routes": [{ "pattern": "radio.mideel.io", "custom_domain": true }],
+  "previews": {},
+  "observability": { "enabled": true }
+}

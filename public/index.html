@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0YZML20FRY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0YZML20FRY');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio - mideel.io</title>
+<meta name="description" content="A radio station your friends run. Listen in Spotify and request songs.">
+<script src="https://mideel.io/theme.js"></script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-mode="normal">
+
+<header class="win top">
+  <h1 class="title">Radio</h1>
+  <span class="status" id="status">Tuning in…</span>
+  <nav class="seg" id="modes" aria-label="Mode">
+    <button type="button" data-m="normal">Normal</button>
+    <button type="button" data-m="lounge">Lounge</button>
+    <button type="button" data-m="visualizer">Visualizer</button>
+  </nav>
+  <a class="btn go" id="jam" href="#" target="_blank" rel="noopener">Listen in Spotify</a>
+</header>
+
+<div class="win notice" id="notice" hidden></div>
+
+<!-- Normal -->
+<main class="normal" id="normal">
+  <section class="win now">
+    <h2 class="lbl">Now playing</h2>
+    <div class="art-wrap"><img class="art" id="art" alt=""><div class="orb" id="orb" aria-hidden="true"></div></div>
+    <div class="np"><div class="np-title" id="title">—</div><div class="np-artist" id="artist"></div><div class="sub" id="by"></div></div>
+    <div class="time"><span class="lbl">Time</span><div class="bar"><div class="fill" id="fill"></div></div><span id="clock">0:00 / 0:00</span></div>
+  </section>
+
+  <section class="win req" id="req" aria-labelledby="reqh">
+    <div class="req-head"><h2 class="lbl" id="reqh">Request a song</h2><span class="sub" id="left"></span><button type="button" class="btn close" id="closeReq" aria-label="Close">Done</button></div>
+    <label class="sr" for="q">Search Spotify</label>
+    <input id="q" type="search" placeholder="Search Spotify…" autocomplete="off" enterkeyhint="search">
+    <ul class="results" id="results"><li class="empty">Search for a song or artist, then tap Add.</li></ul>
+    <div class="name-row"><label for="name">Your name on requests</label><input id="name" maxlength="20" placeholder="optional"></div>
+    <p class="sub" id="reqnote">Songs you add play after the ones already queued. Songs played in the last 2 hours can't be requested again.</p>
+  </section>
+
+  <section class="win queue">
+    <div class="q-head"><h2 class="lbl">Up next</h2><span class="sub" id="eta"></span></div>
+    <ol class="list" id="queue"></ol>
+    <h2 class="lbl jp">Just played</h2>
+    <ol class="list" id="recent"></ol>
+  </section>
+</main>
+<button type="button" class="btn reqbtn" id="openReq">+ Request a song</button>
+
+<!-- Lounge -->
+<main class="lounge" id="lounge" hidden>
+  <div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div>
+  <div class="l-grid">
+    <img class="l-art" id="lart" alt="">
+    <div class="l-info">
+      <div class="l-eyebrow">Now playing</div>
+      <div class="l-title" id="ltitle">—</div>
+      <div class="l-artist" id="lartist"></div>
+      <div class="l-by" id="lby"></div>
+      <div class="l-bar"><div id="lfill"></div></div>
+      <div class="l-clock"><span id="lpos">0:00</span><span id="ldur">0:00</span></div>
+    </div>
+    <div class="l-qr"><div id="qr" aria-hidden="true"></div><b>Scan to request a song</b><span>or go to radio.mideel.io</span></div>
+  </div>
+  <div class="l-next" id="lnext"></div>
+</main>
+
+<!-- Visualizer -->
+<main class="viz" id="viz" hidden>
+  <canvas id="vc" aria-label="Music visualizer. Tap for the next visual."></canvas>
+  <div class="v-bar" id="vbar">
+    <div class="v-song"><b id="vtitle">—</b><span id="vartist"></span></div>
+    <button type="button" class="vb" id="vprev" aria-label="Previous visual">◀</button>
+    <span class="v-name" id="vname" aria-live="polite">Vortex</span>
+    <button type="button" class="vb" id="vnext" aria-label="Next visual">▶</button>
+    <button type="button" class="vb" id="vreq">Request</button>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="/viz.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

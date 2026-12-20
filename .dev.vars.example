@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `npx wrangler dev`. Never commit .dev.vars.
+SPOTIFY_CLIENT_SECRET=
+ADMIN_KEY=
