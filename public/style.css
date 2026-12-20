@@ -135,3 +135,15 @@ body[data-mode=lounge] .reqbtn,body[data-mode=visualizer] .reqbtn{display:none!i
   .v-name{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Demo station controls (demo.js, only with ?demo) */
+.demo{padding:10px 14px}
+.demo summary{cursor:pointer;min-height:28px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.demo-row .btn{min-height:40px;padding:0 12px;font-size:14px}
+.demo-col{display:flex;align-items:center;gap:8px;font-size:14px}
+.demo select{font:inherit;font-size:16px;min-height:40px;background:#0006;color:var(--text);border:2px solid var(--edge);border-radius:5px;padding:0 8px}
+.demo-msg{margin:8px 0 0}
+body[data-mode=lounge] .demo,body[data-mode=visualizer] .demo{position:fixed;top:12px;left:12px;z-index:20;max-width:min(440px,calc(100% - 24px));background:#000a;border-color:#ffffff33;box-shadow:none}
+body[data-mode=lounge] .demo::before,body[data-mode=visualizer] .demo::before{display:none}
+@media(max-width:900px){body[data-mode=lounge] .demo,body[data-mode=visualizer] .demo{display:none}}

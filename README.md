@@ -54,3 +54,7 @@ cp .dev.vars.example .dev.vars   # fill in the secret and an admin key
 npx wrangler dev --port 8787
 ```
 Then open http://127.0.0.1:8787/api/admin/login?key=... to connect. `npm test` runs the request-rule tests.
+
+## Demo mode
+
+Add `?demo` to the URL (for example `http://127.0.0.1:8787/?demo`) to run the page against a fake station in the browser: made-up songs, friends who request things, and buttons to skip, go off air, reset your request limit and try window colors. No Spotify app or host account needed. Without `?demo`, `public/demo.js` does nothing.

@@ -110,6 +110,7 @@
   setInterval(tick, 1000);
   setInterval(() => { if (!document.hidden) poll(); }, 6000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+  addEventListener("radio:demo", poll); // demo controls (demo.js) ask for a refresh
 
   // ---------- search + requests ----------
   const nameIn = $("name"); nameIn.value = store.get("radio_name") || "";
