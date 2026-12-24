@@ -38,7 +38,7 @@
   // ---------- visualizer ----------
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   function startViz() {
-    if (!viz) { viz = MideelViz($("vc"), { res: 200 }); viz.set(Number(store.get("radio_viz")) || 0); }
+    if (!viz) { viz = MideelViz($("vc"), { res: 420 }); viz.set(Number(store.get("radio_viz")) || 0); }
     viz.resize();
     reduce.matches ? viz.still() : viz.play();
     $("vname").textContent = viz.presets[viz.preset];
